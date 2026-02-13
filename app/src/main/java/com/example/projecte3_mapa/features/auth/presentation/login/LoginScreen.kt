@@ -1,4 +1,4 @@
-package com.example.projecte3_mapa.features.auth.login
+package com.example.projecte3_mapa.features.auth.presentation.login
 
 import android.util.Log
 import android.widget.Toast

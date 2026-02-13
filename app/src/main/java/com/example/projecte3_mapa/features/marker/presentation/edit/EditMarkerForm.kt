@@ -1,4 +1,4 @@
-package com.example.projecte3_mapa.features.marker.ui.edit
+package com.example.projecte3_mapa.features.marker.presentation.edit
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts

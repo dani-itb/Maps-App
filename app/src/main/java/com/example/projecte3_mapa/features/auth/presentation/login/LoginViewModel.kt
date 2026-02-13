@@ -1,17 +1,16 @@
-package com.example.projecte3_mapa.features.auth.login
+package com.example.projecte3_mapa.features.auth.presentation.login
 
 import android.util.Log
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.projecte3_mapa.MyApp
 import com.example.projecte3_mapa.features.auth.data.AuthResult
-import com.example.projecte3_mapa.features.auth.repository.AuthRepository
+import com.example.projecte3_mapa.features.auth.domain.usecase.LoginUseCase
 import kotlinx.coroutines.launch
 
 class LoginViewModel(): ViewModel() {
-    private val authRepo = AuthRepository(MyApp.database)
+    private val useCase = LoginUseCase()
     private val _email = mutableStateOf<String>("")
     val email: State<String> = _email
     private val _password = mutableStateOf<String>("")
@@ -25,7 +24,7 @@ class LoginViewModel(): ViewModel() {
 
     fun checkExistingSession() {
         viewModelScope.launch {
-            _isLoggedIn.value = authRepo.isLoggedIn()
+            _isLoggedIn.value = useCase.isLoggedIn()
         }
     }
 
@@ -44,7 +43,7 @@ class LoginViewModel(): ViewModel() {
     fun signIn() {
         viewModelScope.launch {
             Log.d("LOGIN SCREEN", "Se ha llamado a signIn")
-            _authResult.value = authRepo.login(_email.value, _password.value)
+            _authResult.value = useCase.login(_email.value, _password.value)
             if (_authResult.value is AuthResult.Error) {
                 Log.d("LOGIN SCREEN", "Se ha producido un error ${_authResult.value}")
                 _showError.value = true

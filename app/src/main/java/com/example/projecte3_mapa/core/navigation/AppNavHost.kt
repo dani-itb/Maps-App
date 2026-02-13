@@ -5,13 +5,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.projecte3_mapa.features.map.ui.MapScreen
-import com.example.projecte3_mapa.features.marker.ui.create.CreateMarkerScreen
+import com.example.projecte3_mapa.features.marker.presentation.create.CreateMarkerScreen
 import com.example.projecte3_mapa.core.layout.MainScaffold
-import com.example.projecte3_mapa.features.auth.login.LoginScreen
-import com.example.projecte3_mapa.features.auth.logout.LogoutScreen
-import com.example.projecte3_mapa.features.auth.register.RegisterScreen
-import com.example.projecte3_mapa.features.marker.ui.edit.EditMarkerScreen
-import com.example.projecte3_mapa.features.marker.ui.list.MarkersListScreen
+import com.example.projecte3_mapa.features.auth.presentation.login.LoginScreen
+import com.example.projecte3_mapa.features.auth.presentation.logout.LogoutScreen
+import com.example.projecte3_mapa.features.auth.presentation.register.RegisterScreen
+import com.example.projecte3_mapa.features.marker.presentation.edit.EditMarkerScreen
+import com.example.projecte3_mapa.features.marker.presentation.list.MarkersListScreen
 
 @Composable
 fun AppNavHost() {

@@ -1,4 +1,4 @@
-package com.example.projecte3_mapa.features.auth.register
+package com.example.projecte3_mapa.features.auth.presentation.register
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement

@@ -1,16 +1,15 @@
-package com.example.projecte3_mapa.features.auth.logout
+package com.example.projecte3_mapa.features.auth.presentation.logout
 
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.projecte3_mapa.MyApp
 import com.example.projecte3_mapa.features.auth.data.AuthResult
-import com.example.projecte3_mapa.features.auth.repository.AuthRepository
+import com.example.projecte3_mapa.features.auth.domain.usecase.LogoutUseCase
 import kotlinx.coroutines.launch
 
 class LogoutViewModel(): ViewModel() {
-    private val authRepo = AuthRepository(MyApp.database)
+    private val useCase = LogoutUseCase()
     private val _loggedOut = mutableStateOf<Boolean>(false)
     val loggedOut: State<Boolean> = _loggedOut
     private val _showError = mutableStateOf<Boolean>(false)
@@ -24,7 +23,7 @@ class LogoutViewModel(): ViewModel() {
 
     fun logout() {
         viewModelScope.launch {
-            val authResult = authRepo.logout()
+            val authResult = useCase.logout()
             if(authResult is AuthResult.Success){
                 _loggedOut.value = true
             }

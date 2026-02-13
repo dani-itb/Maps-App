@@ -1,14 +1,15 @@
-package com.example.projecte3_mapa.features.auth.repository
+package com.example.projecte3_mapa.features.auth.data.repository
 
 import com.example.projecte3_mapa.core.network.MySupabaseClient
 import com.example.projecte3_mapa.features.auth.data.AuthResult
+import com.example.projecte3_mapa.features.auth.domain.repository.AuthRepository
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.providers.builtin.Email
 import io.github.jan.supabase.auth.user.UserSession
 
-class AuthRepository(val supabase: MySupabaseClient) {
+class AuthRepositoryImpl(val supabase: MySupabaseClient): AuthRepository {
 
-    suspend fun login(email: String, password: String): AuthResult {
+    override suspend fun login(email: String, password: String): AuthResult {
         return try {
             supabase.client.auth.signInWith(Email) {
                 this.email = email
@@ -20,7 +21,7 @@ class AuthRepository(val supabase: MySupabaseClient) {
         }
     }
 
-    suspend fun register(email: String, password: String): AuthResult {
+    override suspend fun register(email: String, password: String): AuthResult {
         return try {
             supabase.client.auth.signUpWith(Email) {
                 this.email = email
@@ -32,7 +33,7 @@ class AuthRepository(val supabase: MySupabaseClient) {
         }
     }
 
-    suspend fun logout(): AuthResult {
+    override suspend fun logout(): AuthResult {
         return try {
             supabase.client.auth.signOut()
             AuthResult.Success
@@ -41,11 +42,11 @@ class AuthRepository(val supabase: MySupabaseClient) {
         }
     }
 
-    fun currentSession(): UserSession? {
+    override fun currentSession(): UserSession? {
         return supabase.client.auth.currentSessionOrNull()
     }
 
-    fun isLoggedIn(): Boolean {
+    override fun isLoggedIn(): Boolean {
         return supabase.client.auth.currentSessionOrNull() != null
     }
 

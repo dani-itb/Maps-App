@@ -1,4 +1,4 @@
-package com.example.projecte3_mapa.features.marker.ui.edit
+package com.example.projecte3_mapa.features.marker.presentation.edit
 
 import android.app.Application
 import android.net.Uri
@@ -8,7 +8,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.projecte3_mapa.MyApp
-import com.example.projecte3_mapa.features.marker.domain.repository.MarkerRepository
 import com.example.projecte3_mapa.features.marker.repository.StorageRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -21,7 +20,7 @@ import com.example.projecte3_mapa.core.navigation.Destination
 import com.example.projecte3_mapa.core.permissions.PermissionStatus
 import com.example.projecte3_mapa.features.marker.data.remote.MarkerRemoteDataSource
 import com.example.projecte3_mapa.features.marker.data.repository.MarkerRepositoryImpl
-import com.example.projecte3_mapa.features.marker.ui.create.CreateMarkerPermissionState
+import com.example.projecte3_mapa.features.marker.presentation.create.CreateMarkerPermissionState
 
 
 class EditMarkerViewModel(application: Application, savedStateHandle: SavedStateHandle) :

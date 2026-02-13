@@ -1,7 +1,6 @@
-package com.example.projecte3_mapa.features.marker.ui.list
+package com.example.projecte3_mapa.features.marker.presentation.list
 
 import android.app.Application
-import android.util.Log
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.AndroidViewModel
@@ -10,7 +9,6 @@ import com.example.projecte3_mapa.MyApp
 import com.example.projecte3_mapa.features.marker.data.remote.MarkerRemoteDataSource
 import com.example.projecte3_mapa.features.marker.data.repository.MarkerRepositoryImpl
 import com.example.projecte3_mapa.features.marker.domain.model.MyMarker
-import com.example.projecte3_mapa.features.marker.domain.repository.MarkerRepository
 import com.example.projecte3_mapa.features.marker.repository.StorageRepository
 import kotlinx.coroutines.launch
 

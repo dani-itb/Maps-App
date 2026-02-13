@@ -1,4 +1,4 @@
-package com.example.projecte3_mapa.features.marker.ui.create
+package com.example.projecte3_mapa.features.marker.presentation.create
 
 import android.app.Application
 import android.net.Uri
@@ -14,7 +14,6 @@ import com.example.projecte3_mapa.core.permissions.PermissionStatus
 import com.example.projecte3_mapa.features.marker.data.remote.MarkerRemoteDataSource
 import com.example.projecte3_mapa.features.marker.data.repository.MarkerRepositoryImpl
 import com.example.projecte3_mapa.features.marker.domain.model.MyMarker
-import com.example.projecte3_mapa.features.marker.domain.repository.MarkerRepository
 import com.example.projecte3_mapa.features.marker.repository.StorageRepository
 import com.google.android.gms.maps.model.LatLng
 import kotlinx.coroutines.Dispatchers

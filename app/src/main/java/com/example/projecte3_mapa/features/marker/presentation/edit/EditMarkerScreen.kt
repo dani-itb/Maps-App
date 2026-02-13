@@ -1,4 +1,4 @@
-package com.example.projecte3_mapa.features.marker.ui.edit
+package com.example.projecte3_mapa.features.marker.presentation.edit
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -8,7 +8,7 @@ import com.example.projecte3_mapa.core.permissions.AppPermission
 import com.example.projecte3_mapa.core.permissions.PermissionContent
 import com.example.projecte3_mapa.core.permissions.PermissionStatus
 import com.example.projecte3_mapa.core.permissions.rememberPermissionManager
-import com.example.projecte3_mapa.features.marker.ui.create.CreateMarkerPermissionState
+import com.example.projecte3_mapa.features.marker.presentation.create.CreateMarkerPermissionState
 
 @Composable
 fun EditMarkerScreen(viewModel: EditMarkerViewModel = viewModel(), navigateToList: () -> Unit){

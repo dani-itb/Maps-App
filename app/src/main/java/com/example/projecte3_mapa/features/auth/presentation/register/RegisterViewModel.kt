@@ -1,16 +1,15 @@
-package com.example.projecte3_mapa.features.auth.register
+package com.example.projecte3_mapa.features.auth.presentation.register
 
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.projecte3_mapa.MyApp
 import com.example.projecte3_mapa.features.auth.data.AuthResult
-import com.example.projecte3_mapa.features.auth.repository.AuthRepository
+import com.example.projecte3_mapa.features.auth.domain.usecase.RegisterUseCase
 import kotlinx.coroutines.launch
 
 class RegisterViewModel(): ViewModel() {
-    private val authRepo = AuthRepository(MyApp.database)
+    private val useCase = RegisterUseCase()
     private val _email = mutableStateOf<String>("")
     val email: State<String> = _email
     private val _password = mutableStateOf<String>("")
@@ -32,7 +31,7 @@ class RegisterViewModel(): ViewModel() {
 
     fun signUp() {
         viewModelScope.launch {
-            _authResult.value = authRepo.register(_email.value, _password.value)
+            _authResult.value = useCase.register(_email.value, _password.value)
             if (_authResult.value is AuthResult.Error) {
                 _showError.value = true
             }
